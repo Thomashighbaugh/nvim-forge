@@ -1,501 +1,507 @@
-# Neovim Keybindings Reference
-
-This document provides a comprehensive reference of all keybindings configured in this Neovim setup.
-
-## Quick Reference
-
-**Leader Key**: `,` (comma)  
-**Local Leader Key**: `,` (comma)  
-**Alternative Leader**: `<Space>` for some commands
-
----
-
-## Core Editor (lua/core/keymaps/editor.lua)
-
-| Key | Mode | Function | Description |
-|-----|------|----------|-------------|
-| `kj` | i | `<esc>` | Exit insert mode |
-| `<PageUp>` / `<PageDown>` | n,v | `<C-b>` / `<C-f>` | Page up/down |
-| `<leader>w` | n | `<cmd>w!<CR>` | Save file |
-| `<leader>ww` | n | Toggle `wrap` + `linebreak` | Toggle word wrap |
-| `<Space>/` | n | `:vsplit<CR>` | Split window vertically |
-| `<Space>-` | n | `:split<CR>` | Split window horizontally |
-| `j` / `k` | n,x | `v:count == 0 ? 'gj' : 'j'` | Visual-line movement (better j/k) |
-| `ƒ` | n | `/` | Search |
-| `<leader>R` | n | `:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>` | Search and replace word under cursor |
-| `<leader>r` | x | `:s/\%V` | Search and replace in visual selection |
-| `<C-a>` | n,x | `gg<S-v>G` | Select all text |
-| `<leader>cr` | n | Re-set `+` register | Refresh clipboard from system |
-| `<c-l>` | i | `<c-g>u<Esc>[s1z=`]a<c-g>u` | Fix spelling in insert mode |
-| `<Space>m` | n | `Utils.max_or_equal()` | Maximize or equalize split |
-| `<M-UP>` | n | `<cmd>resize +2<cr>` | Resize pane up |
-| `<M-DOWN>` | n | `<cmd>resize -2<cr>` | Resize pane down |
-| `<M-LEFT>` | n | `<cmd>vertical resize +2<cr>` | Resize pane left |
-| `<M-RIGHT>` | n | `<cmd>vertical resize -2<cr>` | Resize pane right |
-| `<c-k>` | n | `:m -2<CR>==` | Move line up |
-| `<c-j>` | n | `:m +1<CR>==` | Move line down |
-| `<c-k>` | v | `:m '<-2<CR>gv=gv` | Move selection up |
-| `<c-j>` | v | `:m '>+1<CR>gv=gv` | Move selection down |
-| `<` / `>` | v | `<gv` / `>gv` | Indent and reselect |
-| `p` | v | `"_dP` | Paste without yanking |
-| `p` | x | `P` | Paste |
-| `dD` | n | `"_dd` | Delete line without yanking |
-| `c` | n,v | `"_c` | Change without yanking |
-| `C` | n | `"_C` | Change to end without yanking |
-| `dd` | n | `"_dd` on empty lines | Don't yank empty lines |
-| `<M-i>` | i | `<Esc>I` | Jump to beginning of line |
-| `<M-a>` | i | `<Esc>A` | Jump to end of line |
-| `<C-b>` | i | `{},<esc>hha` | Add curly braces with comma |
-| `g,` | n | `g;` | Go to newest change (swapped) |
-| `g;` | n | `g,` | Go to last change (swapped) |
-| `<esc>` | i,n | `<cmd>noh<cr><esc>` | Escape and clear search highlight |
-| `<leader>fn` | n | `<cmd>enew<cr>` | New file |
-| `i` | n | `"_cc` on empty lines | Better `i` on empty lines |
-| `z.` | n | `1z=` | Fix spelling |
-| `z=` | n | `vim.ui.select` suggestions | Spelling suggestions |
-| `<leader>mm` | n | `<cmd>messages<cr>` | Show messages |
-
-## Text Objects
-
-| Key | Mode | Function | Description |
-|-----|------|----------|-------------|
-| `iq` / `iQ` | o,x | `i'` / `i"` | Inner single/double quotes |
-| `aq` / `aQ` | o,x | `2i'` / `2i"` | Around single/double quotes |
-| `a'` / `a"` | o,x | `2i'` / `2i"` | Around single/double quotes (alt) |
-| `ir` / `ar` | o,x | `i[` / `a[` | Inner/around brackets |
-
-## Window & Buffer Management
-
-| Key | Mode | Function | Description |
-|-----|------|----------|-------------|
-| `<Space>h` / `<Space>l` / `<Space>k` / `<Space>j` | n | `<c-w>h/l/k/j` | Move to split pane |
-| `<Space>bd` | n | `<cmd>bd<cr>` | Delete buffer |
-| `<leader>bd` | n | `mini.bufremove.delete(0, false)` | Delete buffer (keep layout) |
-| `<leader>bD` | n | `mini.bufremove.delete(0, true)` | Delete buffer (force) |
-| `<S-Left>` | n | `<cmd>BufferLineCyclePrev<cr>` | Previous buffer |
-| `<S-Right>` | n | `<cmd>BufferLineCycleNext<cr>` | Next buffer |
-| `<Space>bp` | n | `<cmd>BufferLineTogglePin<cr>` | Pin buffer |
-| `<Space>bk` | n | `<cmd>BufferLinePick<cr>` | Pick buffer |
-| `<Space>bo` | n | `<cmd>BufferLineCloseOthers<cr>` | Close other buffers |
-| `<Space>b<left>` / `<Space>b<right>` | n | BufferLineMovePrev/Next | Move buffer |
-| `<Space>b1-9` | n | `<cmd>BufferLineGoToBuffer N<cr>` | Go to buffer 1-9 |
-| `-` | n | `mini.pick.builtin.buffers()` | Buffer picker (mini.pick) |
-
-## Smart Window Moves (lua/utils/window.lua)
-
-| Key | Mode | Function | Description |
-|-----|------|----------|-------------|
-| `<C-Left>` / `<C-Right>` / `<C-Up>` / `<C-Down>` | n | Smart move cursor | Move between windows (smart-splits style) |
-| `<C-\>` | n | Smart move previous | Move to previous window |
-| `<M-h>` / `<M-l>` / `<M-k>` / `<M-j>` | n | Smart resize | Resize window toward direction |
-| `<leader><leader>h/l/k/j` | n | Swap buffer | Swap buffer to adjacent window |
-
-## Surround (mini.surround)
-
-| Key | Mode | Function | Description |
-|-----|------|----------|-------------|
-| `sa` | n | `sa{motion}{char}` | Add surround (e.g. `saiw(`) |
-| `sd` | n | `sd{char}` | Delete surround |
-| `sr` | n | `sr{old}{new}` | Replace surround |
-| `sa` | x | Add around selection | Add surround around visual selection |
-| `sf` / `sF` | n | Find right/left surround | Jump to surrounding pair |
-| `sh` | n | Highlight surround | Highlight surrounding pair |
-| `sn` | n | Update n_lines | Update lines searched for surround |
-
-**Note**: HTML tag surround (`sa t`, `sd t`) from the old custom util is NOT available in mini.surround.
-
-## Comments (mini.comment)
-
-| Key | Mode | Function | Description |
-|-----|------|----------|-------------|
-| `gc` | n | Toggle comment (motion) | Comment motion (`gcw`, `gcap`) |
-| `gc` | x | Toggle comment (visual) | Comment selection |
-| `gcc` | n | Toggle comment line | Comment current line |
-
-**Note**: Block comment keys (`gb`/`gbc`) do not exist in this mini.nvim version.
-
-## Todo Comments & Markers
-
-| Key | Mode | Function | Description |
-|-----|------|----------|-------------|
-| `<leader>tq` | n | `<cmd>TodoQuickFix<cr>` | Todo QuickFix |
-| `<leader>tl` | n | `<cmd>TodoLocList<cr>` | Todo LocList |
-| `<leader>ts` | n | `<cmd>TodoTelescope<cr>` | Todo Telescope |
-| `]t` | n | `require('todo-comments').jump_next()` | Next todo comment |
-| `[t` | n | `require('todo-comments').jump_prev()` | Previous todo comment |
-| `<leader>tc` | n | `utils/todo-marker.lua` | Toggle checkbox `[ ]` / `[x]` |
-| `<leader>tt` | n | **Toggle Terminal (Snacks)** | Terminal toggle — shadows todo-marker cycle |
-
-**Note**: `,tt` was the TODO/FIXME/HACK cycle key (todo-marker util); Snacks' terminal toggle now wins that key. The checkbox toggle (`,tc`) is unaffected.
-
-## LSP Functions (lua/plugins/lsp/lsp-config.lua)
-
-| Key | Mode | Function | Description |
-|-----|------|----------|-------------|
-| `K` | n | `vim.lsp.buf.hover` | Show hover info |
-| `gra` | n,v | `vim.lsp.buf.code_action` | Code action |
-| `<M-CR>` | n,v | `vim.lsp.buf.code_action` | Code action |
-| `grn` | n | `vim.lsp.buf.rename` | LSP rename |
-| `grr` | n | `vim.lsp.buf.references` | LSP references |
-| `grd` | n | `vim.lsp.buf.definition` | Go to definition |
-| `grD` | n | `vim.lsp.buf.declaration` | Go to declaration |
-| `gri` | n | `vim.lsp.buf.implementation` | Go to implementation |
-| `grf` | n | `vim.lsp.buf.format` | Format document |
-| `grk` | n | `vim.lsp.buf.signature_help` | Signature help |
-| `grs` | n | `vim.lsp.buf.document_symbol` | Document symbols |
-| `grt` | n | `vim.lsp.buf.type_definition` | Type definition |
-| `grwa` / `grwr` / `grwl` | n | Workspace folders | Add/remove/list workspace folders |
-| `<C-S>` | i,v | `vim.lsp.buf.signature_help` | Signature help |
-
-## Glance LSP (glance.nvim)
-
-| Key | Mode | Function | Description |
-|-----|------|----------|-------------|
-| `gd` | n | Glance definitions | Go to definition (floating) |
-| `gr` | n | Glance references | LSP references (floating) |
-| `gm` | n | Glance implementations | Go to implementation |
-| `gy` | n | Glance type definitions | Go to type definition |
-
-## Code Actions (fastaction)
-
-| Key | Mode | Function | Description |
-|-----|------|----------|-------------|
-| `<Space>aa` | n,v | Code actions | Open code actions menu |
-| `<Space>af` | n,v | Apply first code action | Apply first available action |
-
-## Diagnostics
-
-| Key | Mode | Function | Description |
-|-----|------|----------|-------------|
-| `<Space>d` | n | `vim.diagnostic.open_float` | Open diagnostic window |
-| `<Space><left>` | n | `vim.diagnostic.jump({ count = -1 })` | Previous diagnostic |
-| `<Space><right>` | n | `vim.diagnostic.jump({ count = 1 })` | Next diagnostic |
-| `<Space>q` | n | `vim.diagnostic.setloclist` | Send diagnostics to loclist |
-| `[d` / `]d` | n | mini.bracketed | Previous/next diagnostic (buffer) |
-| `[D` / `]D` | n | mini.bracketed | First/last diagnostic (buffer) |
-| `<C-W>d` / `<C-W><C-D>` | n | Show diagnostics under cursor | Diagnostic float under cursor |
-
-## File Navigation & Search
-
-### Snacks Picker
-| Key | Mode | Function | Description |
-|-----|------|----------|-------------|
-| `<leader>fb` | n | `Snacks.picker.buffers()` | Find buffers |
-| `<leader>fc` | n | `Snacks.picker.commands()` | List commands |
-| `<leader>fd` | n | `Snacks.picker.diagnostics()` | Find diagnostics |
-| `<leader>ff` | n | `Snacks.picker.files()` | Find files |
-| `<leader>fg` | n | `Snacks.picker.grep()` | Find word (grep) |
-| `<leader>fh` | n | `Snacks.picker.help()` | Find help |
-| `<leader>fk` | n | `Snacks.picker.keymaps()` | Find keymaps |
-| `<leader>fl` | n | `Snacks.picker.highlights()` | Find highlights |
-| `<leader>fo` | n | `Snacks.picker.recent()` | Recently opened files |
-| `<leader>fr` | n | `Snacks.picker.grep_word()` | Find word under cursor |
-| `<leader>ft` | n | `Snacks.picker.git_files()` | Find git files |
-| `<leader>?` | n | `Snacks.picker.keymaps()` | Cheatsheet (keymaps) |
-
-### Mini.pick
-| Key | Mode | Function | Description |
-|-----|------|----------|-------------|
-| `<C-p>` | n | `mini.pick.builtin.files()` | Find files |
-| `<leader>/` | n | `mini.pick.builtin.grep_live()` | Live grep |
-| `<leader>f/` | n | `mini.pick.builtin.grep()` | Grep in files |
-| `-` | n | `mini.pick.builtin.buffers()` | Buffer picker |
-
-## File Management
-
-| Key | Mode | Function | Description |
-|-----|------|----------|-------------|
-| `<Space>e` / `<Leader>e` | n | `Snacks.explorer()` | File explorer |
-| `<leader>fn` | n | `<cmd>enew<cr>` | New file |
-
-## Git Operations (lua/plugins/git.lua + misc.lua)
-
-| Key | Mode | Function | Description |
-|-----|------|----------|-------------|
-| `<leader>gg` | n | `<cmd>Neogit<cr>` | Neogit interface |
-| `<leader>do` | n | `<cmd>DiffviewOpen<cr>` | Open Diffview |
-| `<leader>dc` | n | `<cmd>DiffviewClose<cr>` | Close Diffview |
-| `<leader>dh` | n | `<cmd>DiffviewFileHistory<cr>` | File history |
-| `<leader>df` | n | `<cmd>DiffviewToggleFiles<cr>` | Toggle file panel |
-| `<leader>dv` | n | `diffview.lib` toggle | Toggle Diffview open/close |
-| `<leader>gn` | n | `gs.next_hunk()` | Next git hunk |
-| `<leader>gN` | n | `gs.prev_hunk()` | Previous git hunk |
-| `<leader>gs` | n,v | `gs.stage_hunk` | Stage hunk |
-| `<leader>gr` | n,v | `gs.reset_hunk` | Reset hunk |
-| `<leader>gS` | n | `gs.stage_buffer` | Stage buffer |
-| `<leader>gu` | n | `gs.undo_stage_hunk` | Undo stage hunk |
-| `<leader>gR` | n | `gs.reset_buffer` | Reset buffer |
-| `<leader>gp` | n | `gs.preview_hunk` | Preview hunk |
-| `<leader>gB` | n | `gs.blame_line({ full = true })` | Full blame line |
-| `<leader>gb` | n | `gs.toggle_current_line_blame` | Toggle line blame |
-| `<leader>gd` | n | `gs.diffthis` | Diff this |
-| `<leader>gD` | n | `gs.diffthis('~')` | Diff this against HEAD |
-| `<leader>gt` | n | `gs.toggle_deleted` | Toggle deleted lines |
-| `ih` | o,x | `:<C-U>Gitsigns select_hunk<CR>` | Git hunk text object |
-
-## Flash Motion Navigation
-
-| Key | Mode | Function | Description |
-|-----|------|----------|-------------|
-| `s` | n,x,o | `require('flash').jump()` | Flash jump |
-| `<leader>s` | n,o,x | `require('flash').treesitter()` | Flash treesitter |
-| `r` | o | `require('flash').remote()` | Remote flash |
-| `<Space>v` | n,o,x | `require('flash').treesitter_search()` | Treesitter flash search |
-| `<c-s>` | c | `require('flash').toggle()` | Toggle flash search |
-
-## Yanky (Enhanced Yank/Paste)
-
-| Key | Mode | Function | Description |
-|-----|------|----------|-------------|
-| `<leader>y` | n,x | `<cmd>YankyRingHistory<cr>` | Yank ring history |
-| `y` | n,x | `<Plug>(YankyYank)` | Yank (Yanky) |
-| `p` / `P` | n,x | `<Plug>(YankyPutAfter/Before)` | Put (Yanky) |
-| `gp` / `gP` | n,x | `<Plug>(YankyGPutAfter/Before)` | GPut (Yanky) |
-| `=p` / `=P` | n,x | Put after/before with filter | Filter put |
-| `>p` / `>P` | n,x | Put indent right | Indent put |
-| `<lt>p` / `<lt>P` | n,x | Put indent left | Dedent put |
-
-## Align (mini.align)
-
-| Key | Mode | Function | Description |
-|-----|------|----------|-------------|
-| `<leader>ma` | n,x | Mini.align with preview | Align with interactive preview |
-| `<leader>mA` | n,x | Mini.align without preview | Align without preview |
-
-## Comments & Comment Boxes
-
-| Key | Mode | Function | Description |
-|-----|------|----------|-------------|
-| `gc` / `gcc` | n,x | mini.comment | Toggle comment (see Comments section) |
-| `<leader>cb` | n | Comment Box: Section Title | Section title box |
-| `<leader>ca` | n | Comment Box: Subsection Title | Subsection title box |
-| `<leader>cl` | n | Comment Box: Dividing Line | Dividing line |
-| `<leader>cd` | n | Comment Box: Delete | Delete comment box |
-| `<leader>cf` | n | Comment Box: Single Frame | Single comment frame |
-| `<leader>cm` | n | Comment Box: Multi Frame | Multi comment frame |
-
-## Notifications
-
-| Key | Mode | Function | Description |
-|-----|------|----------|-------------|
-| `<Space>nn` | n | `Snacks.notifier.show_history()` | Notification history |
-| `<Space>nc` | n | `Snacks.notifier.hide()` | Dismiss notifications |
-| `<Space>nh` | n | Noice message history | Noice history |
-| `<Space>nl` | n | Noice last message | Noice last message |
-| `<Space>nd` | n | Dismiss Noice messages | Noice dismiss |
-
-## Debug (DAP)
-
-| Key | Mode | Function | Description |
-|-----|------|----------|-------------|
-| `<leader>Db` | n | `<cmd>DapToggleBreakpoint<cr>` | Add breakpoint |
-| `<leader>Du` | n | `<cmd>lua require("dapui").toggle()<CR>` | DAP UI toggle |
-| `<leader>dB` | n | `require("dap").set_breakpoint(input)` | Add conditional breakpoint |
-| `<leader>Dc` | n | `<cmd>DapContinue<CR>` | Dap continue |
-| `<leader>Dsi` | n | `<cmd>DapStepInto<CR>` | Dap step into |
-| `<leader>Dso` | n | `<cmd>DapStepOver<CR>` | Dap step over |
-| `<leader>Dst` | n | `<cmd>DapStepOut<CR>` | Dap step out |
-| `<leader>Dt` | n | `<cmd>DapTerminate<CR>` | Dap terminate |
-| `<leader>Dl` | n | `<cmd>DapShowLog<CR>` | Dap show log |
-| `<leader>Dr` | n | `<cmd>DapToggleRepl<CR>` | Dap toggle REPL |
-
-## Text Sorting & Alignment (lua/core/keymaps/misc.lua)
-
-| Key | Mode | Function | Description |
-|-----|------|----------|-------------|
-| `<leader>so` | n,v | `:Sort<CR>` | Sort lines/selection |
-| `<leader>si` | n,v | `:Sort i<CR>` | Sort (ignore case) |
-| `<leader>su` | n,v | `:Sort u<CR>` | Sort (unique) |
-| `<leader>sn` | n,v | `:Sort n<CR>` | Sort (numeric) |
-
-## Trouble (Diagnostics & Lists)
-
-| Key | Mode | Function | Description |
-|-----|------|----------|-------------|
-| `<Space>xx` | n | `<cmd>Trouble diagnostics toggle<cr>` | Diagnostics (Trouble) |
-| `<Space>xX` | n | `<cmd>Trouble diagnostics toggle filter.buf=0<cr>` | Buffer diagnostics |
-| `<Space>xs` | n | `<cmd>Trouble symbols toggle<cr>` | Symbols (Trouble) |
-| `<Space>xr` | n | `<cmd>Trouble lsp toggle win.position=right<cr>` | LSP references |
-| `<Space>xl` | n | `<cmd>Trouble loclist toggle<cr>` | Location list |
-| `<Space>xq` | n | `<cmd>Trouble qflist toggle<cr>` | Quickfix list |
-| `<Space>xt` | n | `<cmd>Trouble todo<cr>` | Todo trouble |
-| `<leader>mc` | n | `<cmd>Trouble todo toggle<cr>` | Todo trouble |
-
-## AI Integration
-
-### CodeCompanion
-| Key | Mode | Function | Description |
-|-----|------|----------|-------------|
-| `<leader>O` | n,v | CodeCompanion toggle | Open CodeCompanion |
-| `<leader>Oa` | n,v | CodeCompanion actions | Actions menu |
-| `<leader>Oc` | n,v | CodeCompanion chat | Chat |
-| `<leader>Od` | n,v | CodeCompanion CMD | CMD mode |
-| `<leader>OG` | n | Generate code | Generate code |
-| `<leader>OM` | n,v | Modify code | Modify code |
-
-### Ollama
-| Key | Mode | Function | Description |
-|-----|------|----------|-------------|
-| `<leader>Os` | n | Ollama Serve | Start Ollama serve |
-| `<leader>OS` | n | Ollama Serve Stop | Stop Ollama serve |
-| `<leader>Om` | n | Ollama Model | Select model |
-| `<leader>Oo` | n,v | Ollama Prompt | Prompt menu |
-| `<leader>Oq` | n | Cancel All Jobs | Cancel Ollama jobs |
-
-## Colors & Icons
-
-| Key | Mode | Function | Description |
-|-----|------|----------|-------------|
-| `<leader>Cp` | n | Color picker | Open color picker |
-| `<leader>CP` | n | Color picker insert | Insert color at cursor |
-| `<leader>Cc` | n | Color convert | Convert color format |
-| `<leader>Cr` | n | Convert HEX to RGB | Convert |
-| `<leader>Ch` | n | Convert HEX to HSL | Convert |
-| `<leader>in` | n | `:Nerdy list<CR>` | Browse nerd icons |
-| `<leader>iN` | n | `:Nerdy recents<CR>` | Browse recent nerd icons |
-
-## Project Notes (project_notes.nvim)
-
-| Key | Mode | Function | Description |
-|-----|------|----------|-------------|
-| `<leader>nt` | n | Toggle notes | Open/close note for current file |
-| `<leader>nm` | n | Main note | Open main note |
-| `<leader>nl` | n | List notes | List all notes |
-| `<leader>nd` | n | Delete note | Delete current note |
-| `<leader>ne` | n | Delete empty notes | Delete empty note files |
-
-**Note**: Notes are stored in `.opencode/context/notes/` when the project has an `.opencode/` directory, otherwise `.documentation/notes`.
-
-## Neovim Tips (neovim-tips)
-
-| Key | Mode | Function | Description |
-|-----|------|----------|-------------|
-| `<Space>nto` | n | `:NeovimTips<CR>` | Open tips |
-| `<Space>ntb` | n | `:NeovimTipsBookmarks<CR>` | Bookmarked tips |
-| `<Space>ntr` | n | `:NeovimTipsRandom<CR>` | Show random tip |
-| `<Space>nte` | n | `:NeovimTipsEdit<CR>` | Edit your tips |
-| `<Space>nta` | n | `:NeovimTipsAdd<CR>` | Add your tip |
-| `<Space>ntp` | n | `:NeovimTipsPdf<CR>` | Open tips PDF |
-
-## Snacks Extras
-
-| Key | Mode | Function | Description |
-|-----|------|----------|-------------|
-| `<leader>db` | n | `Snacks.dashboard()` | Toggle dashboard |
-| `<leader>bf` | n | Big file status | Show big file optimization status |
-| `<leader>qf` | n | Quick file actions | Quick file action menu |
-| `<leader>sc` | n | Toggle scope | Toggle scope highlight |
-| `<leader>st` | n | Toggle status column | Toggle status column |
-| `<leader>tt` | n | Toggle terminal | Toggle floating terminal |
-| `<leader>pp` | n | `Snacks.image.clear()` | Clear images |
-
-## Mini.visits (Path Selection)
-
-| Key | Mode | Function | Description |
-|-----|------|----------|-------------|
-| `<leader>vv` | n | Select recent path | Pick from visited paths |
-| `<leader>vr` | n | Select recent path | Recent filter |
-| `<leader>vf` | n | Select frequent path | Frequent filter |
-| `<leader>vc` | n | Select path in cwd | Current directory filter |
-
-## LSP Tooling
-
-| Key | Mode | Function | Description |
-|-----|------|----------|-------------|
-| `<leader>lm` | n | `<cmd>Mason<cr>` | Mason LSP manager |
-| `<leader>lS` | n | `<cmd>Symbols<cr>` | LSP symbols sidebar |
-| `<Space>o` | n | `<cmd>Outline<cr>` | Toggle outline |
-
-## Snippets
-
-| Key | Mode | Function | Description |
-|-----|------|----------|-------------|
-| `<Tab>` | i,s | `vim.snippet.jump` | Jump to next snippet field |
-| `<S-Tab>` | i,s | `vim.snippet.jump(-1)` | Jump to previous field |
-| `<leader>sa` | n | Scissors: Add | Add snippet |
-| `<leader>se` | n | Scissors: Edit | Edit snippet |
-
-**Note**: LuaSnip's `<C-i>`/`<C-Up>`/`<C-Down>`/`<C-Shift-o>` keys are gone — snippet jumping is handled by native `vim.snippet`.
-
-## Treesitter
-
-| Key | Mode | Function | Description |
-|-----|------|----------|-------------|
-| `m` | o,x | `require('tsht').nodes()` | Treehopper: select TS nodes |
-| `]n` / `[n` | x | Select next/prev node | TS node selection |
-| `]N` / `[N` | x | Select next/prev sibling | TS sibling selection |
-| `in` / `an` | x | Select child / parent node | TS node text objects |
-| `<leader>ct` | n | `<cmd>TSContextToggle<cr>` | Toggle treesitter context |
-
-## Miscellaneous
-
-| Key | Mode | Function | Description |
-|-----|------|----------|-------------|
-| `<Leader>la` | n | `<cmd>Lazy<cr>` | Open Lazy |
-| `<Leader>lc` | n | `<cmd>Lazy clean<cr>` | Clean Lazy plugins |
-| `<Leader>lC` | n | `<cmd>Lazy check<cr>` | Check Lazy plugins |
-| `<Leader>ls` | n | `<cmd>Lazy sync<cr>` | Sync Lazy plugins |
-| `gx` | n | Open filepath/URI | Open under cursor with system handler |
-| `z.` | n | `1z=` | Fix spelling |
-| `z=` | n | Spelling suggestions via vim.ui.select | Spelling suggestions |
-
-## Terminal Mode
-
-| Key | Mode | Function | Description |
-|-----|------|----------|-------------|
-| `<esc>` | t | `<C-\><C-n>` | Exit terminal mode |
-| `kj` | t | `<C-\><C-n>` | Exit terminal mode |
-| `<C-h>` | t | `<Cmd>wincmd h<CR>` | Move to left window |
-| `<C-j>` | t | `<Cmd>wincmd j<CR>` | Move to down window |
-| `<C-k>` | t | `<Cmd>wincmd k<CR>` | Move to up window |
-| `<C-l>` | t | `<Cmd>wincmd l<CR>` | Move to right window |
-| `<C-w>` | t | `<C-\><C-n><C-w>` | Window command prefix |
-
-## Buffer-Specific (Auto-Commands)
-
-| Key | Mode | Function | Description |
-|-----|------|----------|-------------|
-| `q` | n | `<cmd>bd<cr>` | Quit help/qf/man/query buffers |
-| `q` | n | `<cmd>tabc<cr>` | Quit DiffView/checkhealth tabs |
-
-## Completion (blink.cmp)
-
-| Key | Mode | Function | Description |
-|-----|------|----------|-------------|
-| `<C-n>` | i | Select next item | Next completion item |
-| `<C-p>` | i | Select previous item | Previous completion item |
-| `<C-u>` | i | Scroll docs up | Scroll documentation up |
-| `<C-d>` | i | Scroll docs down | Scroll documentation down |
-| `<C-Space>` | i | Complete | Trigger completion |
-| `<C-e>` | i | Abort | Close completion |
-| `<CR>` | i | Confirm selection | Accept completion |
-| `<Tab>` | i,s | Smart tab completion | Tab/snippet navigation |
-| `<S-Tab>` | i,s | Smart shift-tab | Previous completion/snippet |
-
----
-
-## Mode Legend
-
-- **n** = Normal mode
-- **i** = Insert mode  
-- **v** = Visual mode
-- **x** = Visual block mode
-- **s** = Select mode
-- **o** = Operator-pending mode
-- **t** = Terminal mode
-- **c** = Command-line mode
-
-## Tips
-
-1. Use `<leader>?` to see a live keymaps picker with search
-2. Use `<leader>fk` to search through all keymaps
-3. Many plugins have their own `:help` documentation for additional keybindings
-4. Buffer-specific keymaps are created dynamically based on file type
-5. Keymap sources: core keymaps live in `lua/core/keymaps/` (editor.lua = EDITOR/UI/IMAGE, misc.lua = DEBUG/GIT/SORT); plugin keymaps live in their plugin files under `lua/plugins/`
-6. `Ctrl+V` stays native Visual Block — no paste mapping. System paste: terminal `Ctrl+Shift+V`, or `<leader>p` / `<leader>P` inside nvim
-
----
-
-*Last Updated*: 2026-11-05  
-*Total Keybindings*: 200+  
-*Leader Key*: `,` (comma)
+# Keybindings
+
+Generated by `:ForgeDoc` from `nvim_get_keymap`, not from a static list.
+Leader is `;` (`config.leaderKey`).
+
+| Mode | LHS | RHS | Description |
+|---|---|---|---|
+| n | ` -` | `:split<CR>` | Split Window Horizontally |
+| n | ` /` | `:vsplit<CR>` | Split Window Vertically |
+| n | ` aa` | `<Lua callback>` | Code Actions |
+| n | ` af` | `<Lua callback>` | Apply First Code Action |
+| n | ` b1` | `<Cmd>BufferLineGoToBuffer 1<CR>` | Go to Buffer 1 |
+| n | ` b2` | `<Cmd>BufferLineGoToBuffer 2<CR>` | Go to Buffer 2 |
+| n | ` b3` | `<Cmd>BufferLineGoToBuffer 3<CR>` | Go to Buffer 3 |
+| n | ` b4` | `<Cmd>BufferLineGoToBuffer 4<CR>` | Go to Buffer 4 |
+| n | ` b5` | `<Cmd>BufferLineGoToBuffer 5<CR>` | Go to Buffer 5 |
+| n | ` b6` | `<Cmd>BufferLineGoToBuffer 6<CR>` | Go to Buffer 6 |
+| n | ` b7` | `<Cmd>BufferLineGoToBuffer 7<CR>` | Go to Buffer 7 |
+| n | ` b8` | `<Cmd>BufferLineGoToBuffer 8<CR>` | Go to Buffer 8 |
+| n | ` b9` | `<Cmd>BufferLineGoToBuffer 9<CR>` | Go to Buffer 9 |
+| n | ` b<Left>` | `<Cmd>BufferLineMovePrev<CR>` | Move Buffer Left |
+| n | ` b<Right>` | `<Cmd>BufferLineMoveNext<CR>` | Move Buffer Right |
+| n | ` bd` | `<Cmd>bd<CR>` | Delete Buffer |
+| n | ` bk` | `<Cmd>BufferLinePick<CR>` | Pick Buffer |
+| n | ` bo` | `<Cmd>BufferLineCloseOthers<CR>` | Close Other Buffers |
+| n | ` bp` | `<Cmd>BufferLineTogglePin<CR>` | Pin Buffer |
+| n | ` e` | `<Lua callback>` | File Explorer |
+| n | ` gd` | `<Lua callback>` | Glance definitions |
+| n | ` gm` | `<Lua callback>` | Glance implementations |
+| n | ` gr` | `<Lua callback>` | Glance references |
+| n | ` gy` | `<Lua callback>` | Glance type_definitions |
+| n | ` h` | `<C-W>h` | Move Split Pane Left |
+| n | ` j` | `<C-W>j` | Move Split Pane Down |
+| n | ` k` | `<C-W>k` | Move Split Pane Up |
+| n | ` l` | `<C-W>l` | Move Split Pane Right |
+| n | ` m` | `<Lua callback>` | Max or Equal Split |
+| n | ` nc` | `<Lua callback>` | Dismiss Notifications |
+| n | ` nd` | `<Lua callback>` | Dismiss Noice Messages |
+| n | ` nh` | `<Lua callback>` | Noice Message History |
+| n | ` nl` | `<Lua callback>` | Noice Last Message |
+| n | ` nn` | `<Lua callback>` | Notification History |
+| n | ` nta` | `<Lua callback>` | Add your tip |
+| n | ` ntb` | `<Lua callback>` | Bookmarked tips |
+| n | ` nte` | `<Lua callback>` | Edit your tips |
+| n | ` nto` | `<Lua callback>` | Neovim tips |
+| n | ` ntp` | `<Lua callback>` | Open tips PDF |
+| n | ` ntr` | `<Lua callback>` | Show random tip |
+| n | ` o` | `<Lua callback>` | Toggle Outline |
+| n | ` v` | `<Lua callback>` | Treesitter Flash Search |
+| n | ` xX` | `<Lua callback>` | Buffer Diagnostics (Trouble) |
+| n | ` xl` | `<Lua callback>` | Location List (Trouble) |
+| n | ` xq` | `<Lua callback>` | Quickfix List (Trouble) |
+| n | ` xr` | `<Lua callback>` | LSP Definitions / references / ... (Trouble) |
+| n | ` xs` | `<Lua callback>` | Symbols (Trouble) |
+| n | ` xt` | `<Lua callback>` | Todo Trouble |
+| n | ` xx` | `<Lua callback>` | Diagnostics (Trouble) |
+| n | `%` | `<Plug>(MatchitNormalForward)` |  |
+| n | `&` | `:&&<CR>` | :help &-default |
+| n | `+` | `<Lua callback>` | Trigger Node Action |
+| n | `-` | `<Lua callback>` | Buffer picker (replaces snipe) |
+| n | `;/` | `<Lua callback>` | Live grep |
+| n | `;;h` | `<Lua callback>` | Swap Buffer Left |
+| n | `;;j` | `<Lua callback>` | Swap Buffer Down |
+| n | `;;k` | `<Lua callback>` | Swap Buffer Up |
+| n | `;;l` | `<Lua callback>` | Swap Buffer Right |
+| n | `;?` | `<Cmd>lua Snacks.picker.keymaps()<CR>` | Cheatsheet |
+| n | `;CP` | `<Lua callback>` | Color Picker Insert |
+| n | `;Cc` | `<Lua callback>` | Color Convert |
+| n | `;Ch` | `<Lua callback>` | Convert HEX to HSL |
+| n | `;Cp` | `<Lua callback>` | Color Picker |
+| n | `;Cr` | `<Lua callback>` | Convert HEX to RGB |
+| n | `;Db` | `<Lua callback>` | Add Breakpoint |
+| n | `;Dc` | `<Cmd>DapContinue<CR>` | Dap Continue |
+| n | `;Dl` | `<Cmd>DapShowLog<CR>` | Dap Show Log |
+| n | `;Dr` | `<Cmd>DapToggleRepl<CR>` | Dap Toggle Repl |
+| n | `;Dsi` | `<Cmd>DapStepInto<CR>` | Dap Step Into |
+| n | `;Dso` | `<Cmd>DapStepOver<CR>` | Dap Step Over |
+| n | `;Dst` | `<Cmd>DapStepOut<CR>` | Dap Step Out |
+| n | `;Dt` | `<Cmd>DapTerminate<CR>` | Dap Terminate |
+| n | `;Du` | `<Lua callback>` | DAP UI Toggle |
+| n | `;L` | `<Cmd>Lazy<CR>` | Lazy |
+| n | `;O ` | `<Lua callback>` | CodeCompanion |
+| n | `;OG` | `<Lua callback>` | Generate Code |
+| n | `;OM` | `<Lua callback>` | Modify Code |
+| n | `;OS` | `<Lua callback>` | Ollama Serve Stop |
+| n | `;Oa` | `<Lua callback>` | CodeCompanion Actions |
+| n | `;Oc` | `<Lua callback>` | CodeCompanion Chat |
+| n | `;Od` | `<Lua callback>` | CodeCompanion CMD |
+| n | `;Om` | `<Lua callback>` | Ollama Model |
+| n | `;Oo` | `<Lua callback>` | Ollama Prompt |
+| n | `;Oq` | `<Lua callback>` | Cancel All Jobs |
+| n | `;Os` | `<Lua callback>` | Ollama Serve |
+| n | `;P` | `"+P` | Paste before (+) |
+| n | `;R` | `:%s/\<lt><C-R><C-W>\>/<C-R><C-W>/gI<Left><Left><Left>` | Search and replace word under cursor |
+| n | `;a` | `<Cmd>AvanteToggle<CR>` | Avante toggle |
+| n | `;bD` | `<Lua callback>` | Delete buffer (force) |
+| n | `;bd` | `<Lua callback>` | Delete buffer (keep layout) |
+| n | `;bf` | `<Lua callback>` | Big File Status |
+| n | `;ca` | `<Lua callback>` | Subsection Title |
+| n | `;cb` | `<Lua callback>` | Section Title |
+| n | `;cd` | `<Lua callback>` | Delete Commet Box |
+| n | `;cf` | `<Lua callback>` | Single Comment Frame |
+| n | `;cl` | `<Lua callback>` | Dividing Line |
+| n | `;cm` | `<Lua callback>` | Multi Comment Frame |
+| n | `;cr` | `<Lua callback>` | Refresh Clipboard from System |
+| n | `;ct` | `<Cmd>TSContextToggle<CR>` | Toggle TS Context |
+| n | `;dB` | `<Cmd>lua require"dap".set_breakpoint(vim.fn.input("Breakpoint condition: "))<CR>` | Add Conditional Breakpoint |
+| n | `;db` | `<Lua callback>` | Toggle Dashboard |
+| n | `;dc` | `<Lua callback>` | Close Diffview |
+| n | `;df` | `<Lua callback>` | Toggle file panel |
+| n | `;dh` | `<Lua callback>` | File history |
+| n | `;do` | `<Lua callback>` | Open Diffview |
+| n | `;dv` | `<Lua callback>` | Diffview Toggle |
+| n | `;e` | `<Lua callback>` | File Explorer |
+| n | `;f/` | `<Lua callback>` | Grep in files |
+| n | `;fb` | `<Lua callback>` | Find Buffers |
+| n | `;fc` | `<Lua callback>` | List Commands |
+| n | `;fd` | `<Lua callback>` | Find Diagnostics |
+| n | `;ff` | `<Lua callback>` | Find Files |
+| n | `;fg` | `<Lua callback>` | Find Word |
+| n | `;fh` | `<Lua callback>` | Find Help |
+| n | `;fk` | `<Lua callback>` | Find Keymaps |
+| n | `;fl` | `<Lua callback>` | Find Highlights |
+| n | `;fn` | `<Cmd>enew<CR>` | New File |
+| n | `;fo` | `<Lua callback>` | Recently opened files |
+| n | `;fr` | `<Lua callback>` | Find Word Under Cursor |
+| n | `;ft` | `<Lua callback>` | Find Git Files |
+| n | `;gg` | `<Lua callback>` | Neogit |
+| n | `;h` | `<Cmd>Alpha<CR>` | Dashboard |
+| n | `;i` | `<Cmd>CursorMode<CR>` | CursorMode toggle |
+| n | `;iN` | `<Lua callback>` | Browse recent nerd icons |
+| n | `;in` | `<Lua callback>` | Browse nerd icons |
+| n | `;l` | `<Cmd>Lazy<CR>` | Lazy |
+| n | `;lC` | `<Cmd>Lazy check<CR>` | Check Lazy Plugins |
+| n | `;lS` | `<Lua callback>` | LSP Symbols Sidebar |
+| n | `;la` | `<Cmd>Lazy<CR>` | Open Lazy |
+| n | `;lc` | `<Cmd>Lazy clean<CR>` | Clean Lazy Plugins |
+| n | `;lm` | `<Lua callback>` | Mason LSP Manager |
+| n | `;lp` | `<Cmd>Lazy profile<CR>` | Lazy Profile |
+| n | `;lr` | `<Cmd>Lazy restore<CR>` | Lazy Restore |
+| n | `;ls` | `<Cmd>Lazy sync<CR>` | Sync Lazy Plugins |
+| n | `;lu` | `<Cmd>Lazy update<CR>` | Lazy Update |
+| n | `;lx` | `<Cmd>Lazy check<CR>` | Lazy Check |
+| n | `;mA` | `<Lua callback>` | Align without preview |
+| n | `;ma` | `<Lua callback>` | Align with preview |
+| n | `;mc` | `<Lua callback>` | Todo Trouble |
+| n | `;mm` | `<Cmd>messages<CR>` | File Changes (Messages) |
+| n | `;nd` | `<Lua callback>` | Project Notes Delete |
+| n | `;ne` | `<Lua callback>` | Project Notes Delete Empty |
+| n | `;nl` | `<Lua callback>` | Project Notes List |
+| n | `;nm` | `<Lua callback>` | Project Notes Main |
+| n | `;nt` | `<Lua callback>` | Project Notes Toggle |
+| n | `;p` | `"+p` | Paste (+) |
+| n | `;pp` | `<Lua callback>` | Clear Images |
+| n | `;qf` | `<Lua callback>` | Quick File Actions |
+| n | `;s` | `<Lua callback>` | Flash Treesitter |
+| n | `;sa` | `<Lua callback>` | Snippet: Add |
+| n | `;sc` | `<Lua callback>` | Toggle Scope |
+| n | `;se` | `<Lua callback>` | Snippet: Edit |
+| n | `;si` | `:Sort i<CR>` | Sort lines (ignore case) |
+| n | `;sn` | `:Sort n<CR>` | Sort lines (numeric) |
+| n | `;so` | `:Sort<CR>` | Sort lines |
+| n | `;st` | `<Lua callback>` | Toggle Status Column |
+| n | `;su` | `:Sort u<CR>` | Sort lines (unique) |
+| n | `;t` | `<Lua callback>` | Terminal toggle (main) |
+| n | `;tc` | `<Lua callback>` | Toggle checkbox [ ] / [x] |
+| n | `;tl` | `<Lua callback>` | Todo LocList |
+| n | `;tq` | `<Lua callback>` | Todo QuickFix |
+| n | `;ts` | `<Lua callback>` | Todo Telescope |
+| n | `;tt` | `<Lua callback>` | Toggle Terminal |
+| n | `;vc` | `<Lua callback>` | Select path in cwd |
+| n | `;vf` | `<Lua callback>` | Select frequent path |
+| n | `;vr` | `<Lua callback>` | Select recent path |
+| n | `;vv` | `<Lua callback>` | Select recent path |
+| n | `;w` | `<Cmd>w!<CR>` | Save |
+| n | `;wt` | `<Lua callback>` | Toggle word (true/false, on/off, etc.) |
+| n | `;ww` | `<Lua callback>` | Toggle Word Wrap |
+| n | `;x` | `<Lua callback>` | Trouble diagnostics toggle (main) |
+| n | `;y` | `<Lua callback>` | Yank Ring History (Yanky) |
+| n | `<C-A>` | `<Lua callback>` | Select all |
+| n | `<C-Bslash>` | `<Lua callback>` | Move Previous |
+| n | `<C-C>` | `"+yy` | Copy line (best-effort) |
+| n | `<C-Down>` | `<Lua callback>` | Move Down |
+| n | `<C-J>` | `:m +1<CR>==` | Move line down |
+| n | `<C-K>` | `:m -2<CR>==` | Move line up |
+| n | `<C-L>` | `<Cmd>nohlsearch\|diffupdate\|normal! <C-L><CR>` | :help CTRL-L-default |
+| n | `<C-Left>` | `<Lua callback>` | Move Left |
+| n | `<C-Left>P` | `<Lua callback>` | Put Indent Before Linewise (Yanky) |
+| n | `<C-P>` | `<Lua callback>` | Find files |
+| n | `<C-Right>` | `<Lua callback>` | Move Right |
+| n | `<C-Up>` | `<Lua callback>` | Move Up |
+| n | `<C-W><C-D>` | `<C-W>d` | Show diagnostics under the cursor |
+| n | `<C-W>d` | `<Lua callback>` | Show diagnostics under the cursor |
+| n | `<Esc>` | `<Cmd>noh<CR><Esc>` | Escape and clear hlsearch |
+| n | `<M-Down>` | `<Cmd>resize -2<CR>` | Resize pane down |
+| n | `<M-Left>` | `<Cmd>vertical resize +2<CR>` | Resize pane left |
+| n | `<M-Right>` | `<Cmd>vertical resize -2<CR>` | Resize pane right |
+| n | `<M-Up>` | `<Cmd>resize +2<CR>` | Resize pane up |
+| n | `<M-h>` | `<Lua callback>` | Resize Left |
+| n | `<M-j>` | `<Lua callback>` | Resize Down |
+| n | `<M-k>` | `<Lua callback>` | Resize Up |
+| n | `<M-l>` | `<Lua callback>` | Resize Right |
+| n | `<PageDown>` | `<C-F>` | Page down |
+| n | `<PageUp>` | `<C-B>` | Page up |
+| n | `<Plug>(MatchitNormalBackward)` | `:<C-U>call matchit#Match_wrapper('',0,'n')<CR>` |  |
+| n | `<Plug>(MatchitNormalForward)` | `:<C-U>call matchit#Match_wrapper('',1,'n')<CR>` |  |
+| n | `<Plug>(MatchitNormalMultiBackward)` | `:<C-U>call matchit#MultiMatch("bW", "n")<CR>` |  |
+| n | `<Plug>(MatchitNormalMultiForward)` | `:<C-U>call matchit#MultiMatch("W",  "n")<CR>` |  |
+| n | `<S-Left>` | `<Cmd>BufferLineCyclePrev<CR>` | Buffer Previous |
+| n | `<S-Right>` | `<Cmd>BufferLineCycleNext<CR>` | Buffer Next |
+| n | `<lt>P` | `<Lua callback>` | Put Indent Before Shift Left (Yanky) |
+| n | `<lt>p` | `<Lua callback>` | Put Indent After Shift Left (Yanky) |
+| n | `=P` | `<Lua callback>` | Put Before Filter (Yanky) |
+| n | `=p` | `<Lua callback>` | Put After Filter (Yanky) |
+| n | `>P` | `<Lua callback>` | Put Indent Before Shift Right (Yanky) |
+| n | `>p` | `<Lua callback>` | Put Indent After Shift Right (Yanky) |
+| n | `C` | `"_C` |  |
+| n | `P` | `<Lua callback>` | Put Before (Yanky) |
+| n | `Y` | `y$` | :help Y-default |
+| n | `[ ` | `<Lua callback>` | Add empty line above cursor |
+| n | `[%` | `<Plug>(MatchitNormalMultiBackward)` |  |
+| n | `[<C-L>` | `<Lua callback>` | :lpfile |
+| n | `[<C-Q>` | `<Lua callback>` | :cpfile |
+| n | `[<C-T>` | `<Lua callback>` | :ptprevious |
+| n | `[A` | `<Lua callback>` | :rewind |
+| n | `[B` | `<Lua callback>` | :brewind |
+| n | `[D` | `<Lua callback>` | Jump to the first diagnostic in the current buffer |
+| n | `[L` | `<Lua callback>` | :lrewind |
+| n | `[Q` | `<Lua callback>` | :crewind |
+| n | `[T` | `<Lua callback>` | :trewind |
+| n | `[a` | `<Lua callback>` | :previous |
+| n | `[b` | `<Lua callback>` | :bprevious |
+| n | `[d` | `<Lua callback>` | Jump to the previous diagnostic in the current buffer |
+| n | `[l` | `<Lua callback>` | :lprevious |
+| n | `[q` | `<Lua callback>` | :cprevious |
+| n | `[t` | `<Lua callback>` | Previous todo comment |
+| n | `] ` | `<Lua callback>` | Add empty line below cursor |
+| n | `]%` | `<Plug>(MatchitNormalMultiForward)` |  |
+| n | `]<C-L>` | `<Lua callback>` | :lnfile |
+| n | `]<C-Q>` | `<Lua callback>` | :cnfile |
+| n | `]<C-T>` | `<Lua callback>` | :ptnext |
+| n | `]A` | `<Lua callback>` | :last |
+| n | `]B` | `<Lua callback>` | :blast |
+| n | `]D` | `<Lua callback>` | Jump to the last diagnostic in the current buffer |
+| n | `]L` | `<Lua callback>` | :llast |
+| n | `]Q` | `<Lua callback>` | :clast |
+| n | `]T` | `<Lua callback>` | :tlast |
+| n | `]a` | `<Lua callback>` | :next |
+| n | `]b` | `<Lua callback>` | :bnext |
+| n | `]d` | `<Lua callback>` | Jump to the next diagnostic in the current buffer |
+| n | `]l` | `<Lua callback>` | :lnext |
+| n | `]q` | `<Lua callback>` | :cnext |
+| n | `]t` | `<Lua callback>` | Next todo comment |
+| n | `c` | `"_c` |  |
+| n | `dD` | `"_dd` |  |
+| n | `dd` | `<Lua callback>` |  |
+| n | `g%` | `<Plug>(MatchitNormalBackward)` |  |
+| n | `g,` | `g;` | Go to newest change |
+| n | `g;` | `g,` | Go to last change |
+| n | `gO` | `<Lua callback>` | vim.lsp.buf.document_symbol() |
+| n | `gP` | `<Lua callback>` | GPut Before (Yanky) |
+| n | `gc` | `<Lua callback>` | Toggle comment |
+| n | `gcc` | `<Lua callback>` | Toggle comment line |
+| n | `gp` | `<Lua callback>` | GPut After (Yanky) |
+| n | `gra` | `<Lua callback>` | vim.lsp.buf.code_action() |
+| n | `gri` | `<Lua callback>` | vim.lsp.buf.implementation() |
+| n | `grn` | `<Lua callback>` | vim.lsp.buf.rename() |
+| n | `grr` | `<Lua callback>` | vim.lsp.buf.references() |
+| n | `grt` | `<Lua callback>` | vim.lsp.buf.type_definition() |
+| n | `grx` | `<Lua callback>` | vim.lsp.codelens.run() |
+| n | `gx` | `<Lua callback>` | Opens filepath or URI under cursor with the system handler (file explorer, web browser, …) |
+| n | `i` | `<Lua callback>` | better i |
+| n | `j` | `v:count == 0 ? 'gj' : 'j'` |  |
+| n | `k` | `v:count == 0 ? 'gk' : 'k'` |  |
+| n | `p` | `<Lua callback>` | Put After (Yanky) |
+| n | `s` | `<Lua callback>` | Flash |
+| n | `y` | `<Lua callback>` | Yank (Yanky) |
+| n | `z.` | `1z=` | Fix Spelling |
+| n | `z=` | `<Lua callback>` | Spelling suggestions |
+| n | `ƒ` | `/` |  |
+| v | ` aa` | `<Lua callback>` | Code Actions |
+| v | ` af` | `<Lua callback>` | Apply First Code Action |
+| v | ` v` | `<Lua callback>` | Treesitter Flash Search |
+| v | `#` | `<Lua callback>` | :help v_#-default |
+| v | `%` | `<Plug>(MatchitVisualForward)` |  |
+| v | `*` | `<Lua callback>` | :help v_star-default |
+| v | `;O ` | `<Lua callback>` | CodeCompanion |
+| v | `;OM` | `<Lua callback>` | Modify Code |
+| v | `;Oa` | `<Lua callback>` | CodeCompanion Actions |
+| v | `;Oc` | `<Lua callback>` | CodeCompanion Chat |
+| v | `;Od` | `<Lua callback>` | CodeCompanion CMD |
+| v | `;Oo` | `<Lua callback>` | Ollama Prompt |
+| v | `;cc` | `<Lua callback>` | Code Screenshot to Clipboard |
+| v | `;cs` | `<Lua callback>` | Code Screenshot Save |
+| v | `;mA` | `<Lua callback>` | Align without preview |
+| v | `;ma` | `<Lua callback>` | Align with preview |
+| v | `;r` | `:s/\%V` | Search and replace in visual selection |
+| v | `;s` | `<Lua callback>` | Flash Treesitter |
+| v | `;sa` | `<Lua callback>` | Snippet: Add |
+| v | `;si` | `'<lt>,'>Sort i<CR>` | Sort selection (ignore case) |
+| v | `;sn` | `'<lt>,'>Sort n<CR>` | Sort selection (numeric) |
+| v | `;so` | `'<lt>,'>Sort<CR>` | Sort selection |
+| v | `;su` | `'<lt>,'>Sort u<CR>` | Sort selection (unique) |
+| v | `;t` | `<Lua callback>` | Terminal toggle (main) |
+| v | `;y` | `"+y` | Copy selection (+) |
+| v | `<C-A>` | `<Lua callback>` | Select all |
+| v | `<C-C>` | `"+y` | Copy selection (best-effort) |
+| v | `<C-J>` | `:m '>+1<CR>gv=gv` | Move line down visual |
+| v | `<C-K>` | `:m '<lt>-2<CR>gv=gv` | Move line up visual |
+| v | `<C-Left>P` | `<Lua callback>` | Put Indent Before Linewise (Yanky) |
+| v | `<C-S>` | `<Lua callback>` | vim.lsp.buf.signature_help() |
+| v | `<PageDown>` | `<C-F>` | Page down |
+| v | `<PageUp>` | `<C-B>` | Page up |
+| v | `<Plug>(MatchitVisualBackward)` | `:<C-U>call matchit#Match_wrapper('',0,'v')<CR>m'gv``` |  |
+| v | `<Plug>(MatchitVisualForward)` | `:<C-U>call matchit#Match_wrapper('',1,'v')<CR>:if col("''") != col("$") \| exe ":normal! m'" \| endif<CR>gv``` |  |
+| v | `<Plug>(MatchitVisualMultiBackward)` | `:<C-U>call matchit#MultiMatch("bW", "n")<CR>m'gv``` |  |
+| v | `<Plug>(MatchitVisualMultiForward)` | `:<C-U>call matchit#MultiMatch("W",  "n")<CR>m'gv``` |  |
+| v | `<Plug>(MatchitVisualTextObject)` | `<Plug>(MatchitVisualMultiBackward)o<Plug>(MatchitVisualMultiForward)` |  |
+| v | `<S-Tab>` | `<Lua callback>` | vim.snippet.jump if active, otherwise <S-Tab> |
+| v | `<Tab>` | `<Lua callback>` | vim.snippet.jump if active, otherwise <Tab> |
+| v | `<lt>` | `<lt>gv` |  |
+| v | `<lt>P` | `<Lua callback>` | Put Indent Before Shift Left (Yanky) |
+| v | `<lt>p` | `<Lua callback>` | Put Indent After Shift Left (Yanky) |
+| v | `=P` | `<Lua callback>` | Put Before Filter (Yanky) |
+| v | `=p` | `<Lua callback>` | Put After Filter (Yanky) |
+| v | `>` | `>gv` |  |
+| v | `>P` | `<Lua callback>` | Put Indent Before Shift Right (Yanky) |
+| v | `>p` | `<Lua callback>` | Put Indent After Shift Right (Yanky) |
+| v | `@` | `mode() ==# 'V' ? ':normal! @'.getcharstr().'<CR>' : '@'` | :help v_@-default |
+| v | `P` | `<Lua callback>` | Put Before (Yanky) |
+| v | `Q` | `mode() ==# 'V' ? ':normal! @<C-R>=reg_recorded()<CR><CR>' : 'Q'` | :help v_Q-default |
+| v | `[%` | `<Plug>(MatchitVisualMultiBackward)` |  |
+| v | `[N` | `<Lua callback>` | Select previous sibling node |
+| v | `[n` | `<Lua callback>` | Select previous node |
+| v | `]%` | `<Plug>(MatchitVisualMultiForward)` |  |
+| v | `]N` | `<Lua callback>` | Select next sibling node |
+| v | `]n` | `<Lua callback>` | Select next node |
+| v | `a"` | `2i"` | Around Double Quotes |
+| v | `a%` | `<Plug>(MatchitVisualTextObject)` |  |
+| v | `a'` | `2i'` | Around Single Quotes |
+| v | `aQ` | `2i"` | Around Double Quotes |
+| v | `an` | `<Lua callback>` | Select parent (outer) node |
+| v | `aq` | `2i'` | Around Single Quotes |
+| v | `ar` | `a[` | Inner Brackets |
+| v | `c` | `"_c` |  |
+| v | `g%` | `<Plug>(MatchitVisualBackward)` |  |
+| v | `gP` | `<Lua callback>` | GPut Before (Yanky) |
+| v | `gc` | `<Lua callback>` | Toggle comment |
+| v | `gp` | `<Lua callback>` | GPut After (Yanky) |
+| v | `gra` | `<Lua callback>` | vim.lsp.buf.code_action() |
+| v | `gx` | `<Lua callback>` | Opens filepath or URI under cursor with the system handler (file explorer, web browser, …) |
+| v | `iQ` | `i"` | Inner Double Quotes |
+| v | `in` | `<Lua callback>` | Select child (inner) node |
+| v | `iq` | `i'` | Inner Single Quotes |
+| v | `ir` | `i[` | Inner Brackets |
+| v | `j` | `v:count == 0 ? 'gj' : 'j'` |  |
+| v | `k` | `v:count == 0 ? 'gk' : 'k'` |  |
+| v | `m` | `:<C-U>lua require 'tsht'.nodes()<CR>` |  |
+| v | `p` | `<Lua callback>` | Put After (Yanky) |
+| v | `s` | `<Lua callback>` | Flash |
+| v | `sa` | `<Lua callback>` | Add surround around selection |
+| v | `y` | `<Lua callback>` | Yank (Yanky) |
+| x | ` aa` | `<Lua callback>` | Code Actions |
+| x | ` af` | `<Lua callback>` | Apply First Code Action |
+| x | ` v` | `<Lua callback>` | Treesitter Flash Search |
+| x | `#` | `<Lua callback>` | :help v_#-default |
+| x | `%` | `<Plug>(MatchitVisualForward)` |  |
+| x | `*` | `<Lua callback>` | :help v_star-default |
+| x | `;O ` | `<Lua callback>` | CodeCompanion |
+| x | `;OM` | `<Lua callback>` | Modify Code |
+| x | `;Oa` | `<Lua callback>` | CodeCompanion Actions |
+| x | `;Oc` | `<Lua callback>` | CodeCompanion Chat |
+| x | `;Od` | `<Lua callback>` | CodeCompanion CMD |
+| x | `;Oo` | `<Lua callback>` | Ollama Prompt |
+| x | `;cc` | `<Lua callback>` | Code Screenshot to Clipboard |
+| x | `;cs` | `<Lua callback>` | Code Screenshot Save |
+| x | `;mA` | `<Lua callback>` | Align without preview |
+| x | `;ma` | `<Lua callback>` | Align with preview |
+| x | `;r` | `:s/\%V` | Search and replace in visual selection |
+| x | `;s` | `<Lua callback>` | Flash Treesitter |
+| x | `;sa` | `<Lua callback>` | Snippet: Add |
+| x | `;si` | `'<lt>,'>Sort i<CR>` | Sort selection (ignore case) |
+| x | `;sn` | `'<lt>,'>Sort n<CR>` | Sort selection (numeric) |
+| x | `;so` | `'<lt>,'>Sort<CR>` | Sort selection |
+| x | `;su` | `'<lt>,'>Sort u<CR>` | Sort selection (unique) |
+| x | `;t` | `<Lua callback>` | Terminal toggle (main) |
+| x | `;y` | `<Lua callback>` | Yank Ring History (Yanky) |
+| x | `<C-A>` | `<Lua callback>` | Select all |
+| x | `<C-C>` | `"+y` | Copy selection (best-effort) |
+| x | `<C-J>` | `:m '>+1<CR>gv=gv` | Move line down visual |
+| x | `<C-K>` | `:m '<lt>-2<CR>gv=gv` | Move line up visual |
+| x | `<C-Left>P` | `<Lua callback>` | Put Indent Before Linewise (Yanky) |
+| x | `<PageDown>` | `<C-F>` | Page down |
+| x | `<PageUp>` | `<C-B>` | Page up |
+| x | `<Plug>(MatchitVisualBackward)` | `:<C-U>call matchit#Match_wrapper('',0,'v')<CR>m'gv``` |  |
+| x | `<Plug>(MatchitVisualForward)` | `:<C-U>call matchit#Match_wrapper('',1,'v')<CR>:if col("''") != col("$") \| exe ":normal! m'" \| endif<CR>gv``` |  |
+| x | `<Plug>(MatchitVisualMultiBackward)` | `:<C-U>call matchit#MultiMatch("bW", "n")<CR>m'gv``` |  |
+| x | `<Plug>(MatchitVisualMultiForward)` | `:<C-U>call matchit#MultiMatch("W",  "n")<CR>m'gv``` |  |
+| x | `<Plug>(MatchitVisualTextObject)` | `<Plug>(MatchitVisualMultiBackward)o<Plug>(MatchitVisualMultiForward)` |  |
+| x | `<lt>` | `<lt>gv` |  |
+| x | `<lt>P` | `<Lua callback>` | Put Indent Before Shift Left (Yanky) |
+| x | `<lt>p` | `<Lua callback>` | Put Indent After Shift Left (Yanky) |
+| x | `=P` | `<Lua callback>` | Put Before Filter (Yanky) |
+| x | `=p` | `<Lua callback>` | Put After Filter (Yanky) |
+| x | `>` | `>gv` |  |
+| x | `>P` | `<Lua callback>` | Put Indent Before Shift Right (Yanky) |
+| x | `>p` | `<Lua callback>` | Put Indent After Shift Right (Yanky) |
+| x | `@` | `mode() ==# 'V' ? ':normal! @'.getcharstr().'<CR>' : '@'` | :help v_@-default |
+| x | `P` | `<Lua callback>` | Put Before (Yanky) |
+| x | `Q` | `mode() ==# 'V' ? ':normal! @<C-R>=reg_recorded()<CR><CR>' : 'Q'` | :help v_Q-default |
+| x | `[%` | `<Plug>(MatchitVisualMultiBackward)` |  |
+| x | `[N` | `<Lua callback>` | Select previous sibling node |
+| x | `[n` | `<Lua callback>` | Select previous node |
+| x | `]%` | `<Plug>(MatchitVisualMultiForward)` |  |
+| x | `]N` | `<Lua callback>` | Select next sibling node |
+| x | `]n` | `<Lua callback>` | Select next node |
+| x | `a"` | `2i"` | Around Double Quotes |
+| x | `a%` | `<Plug>(MatchitVisualTextObject)` |  |
+| x | `a'` | `2i'` | Around Single Quotes |
+| x | `aQ` | `2i"` | Around Double Quotes |
+| x | `an` | `<Lua callback>` | Select parent (outer) node |
+| x | `aq` | `2i'` | Around Single Quotes |
+| x | `ar` | `a[` | Inner Brackets |
+| x | `c` | `"_c` |  |
+| x | `g%` | `<Plug>(MatchitVisualBackward)` |  |
+| x | `gP` | `<Lua callback>` | GPut Before (Yanky) |
+| x | `gc` | `<Lua callback>` | Toggle comment |
+| x | `gp` | `<Lua callback>` | GPut After (Yanky) |
+| x | `gra` | `<Lua callback>` | vim.lsp.buf.code_action() |
+| x | `gx` | `<Lua callback>` | Opens filepath or URI under cursor with the system handler (file explorer, web browser, …) |
+| x | `iQ` | `i"` | Inner Double Quotes |
+| x | `in` | `<Lua callback>` | Select child (inner) node |
+| x | `iq` | `i'` | Inner Single Quotes |
+| x | `ir` | `i[` | Inner Brackets |
+| x | `j` | `v:count == 0 ? 'gj' : 'j'` |  |
+| x | `k` | `v:count == 0 ? 'gk' : 'k'` |  |
+| x | `m` | `:<C-U>lua require 'tsht'.nodes()<CR>` |  |
+| x | `p` | `<Lua callback>` | Put After (Yanky) |
+| x | `s` | `<Lua callback>` | Flash |
+| x | `sa` | `<Lua callback>` | Add surround around selection |
+| x | `y` | `<Lua callback>` | Yank (Yanky) |
+| s | `;O ` | `<Lua callback>` | CodeCompanion |
+| s | `;OM` | `<Lua callback>` | Modify Code |
+| s | `;Oa` | `<Lua callback>` | CodeCompanion Actions |
+| s | `;Oc` | `<Lua callback>` | CodeCompanion Chat |
+| s | `;Od` | `<Lua callback>` | CodeCompanion CMD |
+| s | `;Oo` | `<Lua callback>` | Ollama Prompt |
+| s | `;cc` | `<Lua callback>` | Code Screenshot to Clipboard |
+| s | `;cs` | `<Lua callback>` | Code Screenshot Save |
+| s | `;si` | `'<lt>,'>Sort i<CR>` | Sort selection (ignore case) |
+| s | `;sn` | `'<lt>,'>Sort n<CR>` | Sort selection (numeric) |
+| s | `;so` | `'<lt>,'>Sort<CR>` | Sort selection |
+| s | `;su` | `'<lt>,'>Sort u<CR>` | Sort selection (unique) |
+| s | `;t` | `<Lua callback>` | Terminal toggle (main) |
+| s | `;y` | `"+y` | Copy selection (+) |
+| s | `<C-A>` | `<Lua callback>` | Select all |
+| s | `<C-C>` | `"+y` | Copy selection (best-effort) |
+| s | `<C-J>` | `:m '>+1<CR>gv=gv` | Move line down visual |
+| s | `<C-K>` | `:m '<lt>-2<CR>gv=gv` | Move line up visual |
+| s | `<C-S>` | `<Lua callback>` | vim.lsp.buf.signature_help() |
+| s | `<PageDown>` | `<C-F>` | Page down |
+| s | `<PageUp>` | `<C-B>` | Page up |
+| s | `<S-Tab>` | `<Lua callback>` | vim.snippet.jump if active, otherwise <S-Tab> |
+| s | `<Tab>` | `<Lua callback>` | vim.snippet.jump if active, otherwise <Tab> |
+| s | `<lt>` | `<lt>gv` |  |
+| s | `>` | `>gv` |  |
+| s | `c` | `"_c` |  |
+| s | `p` | `"_dP` |  |
+| o | ` v` | `<Lua callback>` | Treesitter Flash Search |
+| o | `%` | `<Plug>(MatchitOperationForward)` |  |
+| o | `;s` | `<Lua callback>` | Flash Treesitter |
+| o | `<Plug>(MatchitOperationBackward)` | `:<C-U>call matchit#Match_wrapper('',0,'o')<CR>` |  |
+| o | `<Plug>(MatchitOperationForward)` | `:<C-U>call matchit#Match_wrapper('',1,'o')<CR>` |  |
+| o | `<Plug>(MatchitOperationMultiBackward)` | `:<C-U>call matchit#MultiMatch("bW", "o")<CR>` |  |
+| o | `<Plug>(MatchitOperationMultiForward)` | `:<C-U>call matchit#MultiMatch("W",  "o")<CR>` |  |
+| o | `[%` | `<Plug>(MatchitOperationMultiBackward)` |  |
+| o | `]%` | `<Plug>(MatchitOperationMultiForward)` |  |
+| o | `a"` | `2i"` | Around Double Quotes |
+| o | `a'` | `2i'` | Around Single Quotes |
+| o | `aQ` | `2i"` | Around Double Quotes |
+| o | `an` | `<Lua callback>` | Select parent (outer) node |
+| o | `aq` | `2i'` | Around Single Quotes |
+| o | `ar` | `a[` | Inner Brackets |
+| o | `g%` | `<Plug>(MatchitOperationBackward)` |  |
+| o | `gc` | `<Lua callback>` | Comment textobject |
+| o | `iQ` | `i"` | Inner Double Quotes |
+| o | `in` | `<Lua callback>` | Select child (inner) node |
+| o | `iq` | `i'` | Inner Single Quotes |
+| o | `ir` | `i[` | Inner Brackets |
+| o | `m` | `:<C-U>lua require 'tsht'.nodes()<CR>` |  |
+| o | `r` | `<Lua callback>` | Remote Flash |
+| o | `s` | `<Lua callback>` | Flash |
+| i | `;t` | `<Lua callback>` | Terminal toggle (main) |
+| i | `<C-A>` | `<Lua callback>` | Select all |
+| i | `<C-B>` | `{},<Esc>hha` | Add curly with comma {}, |
+| i | `<C-L>` | `<C-G>u<Esc>[s1z=`]a<C-G>u` |  |
+| i | `<C-S>` | `<Lua callback>` | vim.lsp.buf.signature_help() |
+| i | `<C-U>` | `<C-G>u<C-U>` | :help i_CTRL-U-default |
+| i | `<C-W>` | `<C-G>u<C-W>` | :help i_CTRL-W-default |
+| i | `<Esc>` | `<Cmd>noh<CR><Esc>` | Escape and clear hlsearch |
+| i | `<M-a>` | `<Esc>A` | Jump to End of Line |
+| i | `<M-i>` | `<Esc>I` | Jump to Beginning of Line |
+| i | `<S-Tab>` | `<Lua callback>` | vim.snippet.jump if active, otherwise <S-Tab> |
+| i | `<Tab>` | `<Lua callback>` | vim.snippet.jump if active, otherwise <Tab> |
+| i | `kj` | `<Esc>` | Exit insert mode |
+| c | `<C-S>` | `<Lua callback>` | Toggle Flash Search |
+| c | `<Plug>(TelescopeFuzzyCommandSearch)` | `<C-\>e "lua require('telescope.builtin').command_history { default_text = [=[" . escape(getcmdline(), '"') . "]=] }"<CR><CR>` |  |
