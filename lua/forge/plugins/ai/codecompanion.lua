@@ -8,15 +8,8 @@ return {
                         return require('codecompanion.adapters').extend('ollama', {
                             schema = {
                                 model = {
-                                    default = 'lfm3',
+                                    default = 'ripple-preview',
                                     choices = {
-                                        ['lfm3'] = {
-                                            opts = {
-                                                can_reason = true,
-                                                can_use_tools = true,
-                                                has_vision = false,
-                                            },
-                                        },
                                         ['deepseek-v4-pro:cloud'] = {
                                             opts = {
                                                 can_reason = true,
