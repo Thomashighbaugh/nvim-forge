@@ -93,7 +93,7 @@ return {
 
     -- prompt
     opts = {
-        model = 'deepseek-v4-flash:preview-cloud',
+        model = 'ripple-preview',
         url = 'http://127.0.0.1:11434',
         serve = {
             on_start = false,

@@ -24,7 +24,7 @@ return {
                                                 has_vision = true,
                                             },
                                         },
-                                        ['deepseek-v4-flash:preview-cloud'] = {
+                                        ['ripple-preview'] = {
                                             opts = {
                                                 can_reason = true,
                                                 can_use_tools = true,

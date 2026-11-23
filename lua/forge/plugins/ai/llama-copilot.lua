@@ -8,7 +8,7 @@ return {
         require('llama-copilot').setup({
             host = 'localhost',
             port = '11434',
-            model = 'deepseek-v4-flash:preview-cloud',
+            model = 'ripple-preview',
             max_completion_size = -1, -- use -1 for limitless
             debug = false,
         })
