@@ -1,5 +1,16 @@
 # Agent Guidelines for Nvim Configuration
 
+## Branching (mandatory)
+Work directly on `main`. Do not create feature, refactor, or restructure branches in this repo.
+`/etc/nixos` tracks this repo as a submodule with `branch = main`, and an external
+`git submodule update --remote` follows that branch — work on any other branch silently vanishes
+from the working tree (this happened on 2026-11-29, reverting the forge restructure for a week).
+
+- Commit to `main`.
+- Pushing to `origin main` is authorized for this repo once a change is complete and
+  `make check` passes; `origin main` is the source of truth (`Thomashighbaugh/nvim-forge`).
+- Do not use tags or branches as the delivery mechanism — the submodule only follows `main`.
+
 ## Build/Test/Format Commands
 - **Everything**: `make check` (lint + tests + headless startup)
 - **Format**: `make fmt` — `stylua lua init.lua tests` (4 spaces, single quotes)
