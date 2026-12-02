@@ -165,14 +165,9 @@ return {
             end,
             desc = 'Toggle Dashboard',
         },
-        -- Terminal
-        {
-            '<leader>tt',
-            function()
-                Snacks.terminal()
-            end,
-            desc = 'Toggle Terminal',
-        },
+        -- Terminal: owned by keymaps.general as <leader>t (smart focus +
+        -- insert-mode aware). A second <leader>tt here shadowed the TODO
+        -- marker cycle from extras/todo-marker.lua.
         -- Picker
         {
             '<leader>fb',

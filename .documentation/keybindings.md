@@ -167,7 +167,7 @@ Leader is `;` (`config.leaderKey`).
 | n | `;tl` | `<Lua callback>` | Todo LocList |
 | n | `;tq` | `<Lua callback>` | Todo QuickFix |
 | n | `;ts` | `<Lua callback>` | Todo Telescope |
-| n | `;tt` | `<Lua callback>` | Toggle Terminal |
+| n | `;tt` | `<Lua callback>` | Cycle TODO/FIXME/HACK marker |
 | n | `;vc` | `<Lua callback>` | Select path in cwd |
 | n | `;vf` | `<Lua callback>` | Select frequent path |
 | n | `;vr` | `<Lua callback>` | Select recent path |
@@ -302,7 +302,7 @@ Leader is `;` (`config.leaderKey`).
 | v | `;so` | `'<lt>,'>Sort<CR>` | Sort selection |
 | v | `;su` | `'<lt>,'>Sort u<CR>` | Sort selection (unique) |
 | v | `;t` | `<Lua callback>` | Terminal toggle (main) |
-| v | `;y` | `"+y` | Copy selection (+) |
+| v | `;y` | `<Lua callback>` | Yank Ring History (Yanky) |
 | v | `<C-A>` | `<Lua callback>` | Select all |
 | v | `<C-C>` | `"+y` | Copy selection (best-effort) |
 | v | `<C-J>` | `:m '>+1<CR>gv=gv` | Move line down visual |
