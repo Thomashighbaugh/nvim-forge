@@ -8,7 +8,7 @@ return {
         -- DAP
         {
             'n',
-            '<leader>dB',
+            '<leader>DB',
             '<cmd>lua require"dap".set_breakpoint(vim.fn.input("Breakpoint condition: "))<CR>',
             { desc = 'Add Conditional Breakpoint' },
         },

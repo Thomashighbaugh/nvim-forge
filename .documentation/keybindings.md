@@ -69,6 +69,7 @@ Leader is `;` (`config.leaderKey`).
 | n | `;Ch` | `<Lua callback>` | Convert HEX to HSL |
 | n | `;Cp` | `<Lua callback>` | Color Picker |
 | n | `;Cr` | `<Lua callback>` | Convert HEX to RGB |
+| n | `;DB` | `<Cmd>lua require"dap".set_breakpoint(vim.fn.input("Breakpoint condition: "))<CR>` | Add Conditional Breakpoint |
 | n | `;Db` | `<Lua callback>` | Add Breakpoint |
 | n | `;Dc` | `<Cmd>DapContinue<CR>` | Dap Continue |
 | n | `;Dl` | `<Cmd>DapShowLog<CR>` | Dap Show Log |
@@ -104,7 +105,6 @@ Leader is `;` (`config.leaderKey`).
 | n | `;cm` | `<Lua callback>` | Multi Comment Frame |
 | n | `;cr` | `<Lua callback>` | Refresh Clipboard from System |
 | n | `;ct` | `<Cmd>TSContextToggle<CR>` | Toggle TS Context |
-| n | `;dB` | `<Cmd>lua require"dap".set_breakpoint(vim.fn.input("Breakpoint condition: "))<CR>` | Add Conditional Breakpoint |
 | n | `;db` | `<Lua callback>` | Toggle Dashboard |
 | n | `;dc` | `<Lua callback>` | Close Diffview |
 | n | `;df` | `<Lua callback>` | Toggle file panel |
@@ -302,7 +302,7 @@ Leader is `;` (`config.leaderKey`).
 | v | `;so` | `'<lt>,'>Sort<CR>` | Sort selection |
 | v | `;su` | `'<lt>,'>Sort u<CR>` | Sort selection (unique) |
 | v | `;t` | `<Lua callback>` | Terminal toggle (main) |
-| v | `;y` | `<Lua callback>` | Yank Ring History (Yanky) |
+| v | `;y` | `"+y` | Copy selection (+) |
 | v | `<C-A>` | `<Lua callback>` | Select all |
 | v | `<C-C>` | `"+y` | Copy selection (best-effort) |
 | v | `<C-J>` | `:m '>+1<CR>gv=gv` | Move line down visual |
