@@ -52,6 +52,19 @@ function M.run(PM, isNew)
     CM.config = config
     M.wired = true
 
+    -- Third-party defaults have no desc, so which-key cannot show them.
+    -- which-key loads on VeryLazy, which may or may not have happened yet.
+    local describe = require('forge.keymaps.describe')
+    if not describe.apply() then
+        vim.api.nvim_create_autocmd('User', {
+            pattern = 'VeryLazy',
+            once = true,
+            callback = function()
+                describe.apply()
+            end,
+        })
+    end
+
     if isNew then
         util.notify('[forge] plugin manager installed. Run :Lazy sync', { defer = true })
     end

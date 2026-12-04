@@ -51,11 +51,11 @@ local keymaps = {
     { 'n', '<Space>-', ':split<CR>', { desc = 'Split Window Horizontally' } },
 
     -- Better up/down (visual line movement)
-    { { 'n', 'x' }, 'j', "v:count == 0 ? 'gj' : 'j'", { expr = true, silent = true } },
-    { { 'n', 'x' }, 'k', "v:count == 0 ? 'gk' : 'k'", { expr = true, silent = true } },
+    { { 'n', 'x' }, 'j', "v:count == 0 ? 'gj' : 'j'", { expr = true, silent = true, desc = 'Down (display line)' } },
+    { { 'n', 'x' }, 'k', "v:count == 0 ? 'gk' : 'k'", { expr = true, silent = true, desc = 'Up (display line)' } },
 
     -- Search
-    { 'n', 'ƒ', '/' },
+    { 'n', 'ƒ', '/', { desc = 'Search' } },
     {
         'n',
         '<leader>R',
@@ -79,7 +79,7 @@ local keymaps = {
     },
 
     -- Correct word in insert mode
-    { 'i', '<c-l>', '<c-g>u<Esc>[s1z=`]a<c-g>u' },
+    { 'i', '<c-l>', '<c-g>u<Esc>[s1z=`]a<c-g>u', { desc = 'Correct previous spelling' } },
 
     -- Buffers
     { 'n', '<Space>bd', '<cmd>bd<cr>', { desc = 'Delete Buffer' } },
@@ -113,17 +113,17 @@ local keymaps = {
     { 'v', '<c-j>', ":m '>+1<CR>gv=gv", { silent = true, desc = 'Move line down visual' } },
 
     -- Indent lines in visual selection
-    { 'v', '<', '<gv' },
-    { 'v', '>', '>gv' },
+    { 'v', '<', '<gv', { desc = 'Indent left, keep selection' } },
+    { 'v', '>', '>gv', { desc = 'Indent right, keep selection' } },
 
     -- Paste without yanking
-    { 'v', 'p', '"_dP' },
-    { 'x', 'p', 'P' },
-    { 'n', 'dD', '"_dd' },
+    { 'v', 'p', '"_dP', { desc = 'Paste over selection without yanking' } },
+    { 'x', 'p', 'P', { desc = 'Paste over selection' } },
+    { 'n', 'dD', '"_dd', { desc = 'Delete line to black hole' } },
 
     -- Not yanking with c and x
-    { { 'n', 'v' }, 'c', '"_c' },
-    { 'n', 'C', '"_C' },
+    { { 'n', 'v' }, 'c', '"_c', { desc = 'Change without yanking' } },
+    { 'n', 'C', '"_C', { desc = 'Change to end of line without yanking' } },
 
     -- Jump to BoL and EoL in insert mode
     { 'i', '<M-i>', '<Esc>I', { desc = 'Jump to Beginning of Line' } },
@@ -197,7 +197,7 @@ local keymaps = {
             end
             return 'dd'
         end,
-        { expr = true },
+        { expr = true, desc = 'Delete line (black hole when empty)' },
     },
 
     -- ╭──────────────────────────────────────────────────────╮
@@ -214,8 +214,13 @@ local keymaps = {
     { 'n', '<space>b<right>', '<cmd>BufferLineMoveNext<cr>', { desc = 'Move Buffer Right' } },
 
     -- Treesitter treehopper
-    { 'o', 'm', [[:<c-u>lua require 'tsht'.nodes()<cr>]], { silent = true, remap = true } },
-    { 'x', 'm', [[:<c-u>lua require 'tsht'.nodes()<cr>]], { silent = true } },
+    {
+        'o',
+        'm',
+        [[:<c-u>lua require 'tsht'.nodes()<cr>]],
+        { silent = true, remap = true, desc = 'Treehopper: jump to node' },
+    },
+    { 'x', 'm', [[:<c-u>lua require 'tsht'.nodes()<cr>]], { silent = true, desc = 'Treehopper: jump to node' } },
 
     -- lazy.nvim
     { 'n', '<Leader>la', '<cmd>Lazy<cr>', { desc = 'Open Lazy' } },

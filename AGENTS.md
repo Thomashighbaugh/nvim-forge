@@ -48,7 +48,7 @@ init.lua  →  require('forge').setup { config, plugins, onlyPlugins, configFn, 
 | `forge/plugins.lua` | **the manifest** — the config's index |
 | `forge/colors/` | `srgb` (default) + `display-p3` palettes, `Colors.load(space)` |
 | `forge/config/symbol.lua` | **default glyph source** (diagnostics, git, dap, kinds) |
-| `forge/keymaps.lua` + `forge/keymaps/` | keymaps as data, one plug per concern |
+| `forge/keymaps.lua` + `forge/keymaps/` | keymaps as data, one plug per concern; `describe.lua` labels third-party default keys for which-key + the cheatsheet |
 | `forge/autocmds.lua` | cross-cutting autocmd groups |
 | `forge/extras/` | local customizations with no plugin equivalent |
 | `forge/introspect.lua`, `forge/health.lua` | `:Forge*` commands, `:checkhealth forge` |
