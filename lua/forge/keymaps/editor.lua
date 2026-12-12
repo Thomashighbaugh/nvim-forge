@@ -5,6 +5,7 @@
 -- ╰──────────────────────────────────────────────────────────╯
 
 local Utils = require('forge.extras.utils')
+local SelectionInfo = require('forge.extras.selection_info')
 
 local buffer_pins = {}
 for i = 1, 9 do
@@ -44,6 +45,16 @@ local keymaps = {
             vim.notify('Word wrap: ' .. (new_val and 'ON' or 'OFF'), vim.log.levels.INFO)
         end,
         { desc = 'Toggle Word Wrap' },
+    },
+
+    -- Character / line count of the Visual selection (v, V and <C-v>)
+    {
+        'x',
+        '<leader>wi',
+        function()
+            SelectionInfo.show()
+        end,
+        { desc = 'Selection character/line count' },
     },
 
     -- Create splits

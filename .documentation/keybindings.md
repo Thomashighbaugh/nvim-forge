@@ -299,6 +299,7 @@ Internal `<Plug>(…)` mappings are omitted: they are not pressable.
 | v | `;sn` | `'<lt>,'>Sort n<CR>` | Sort selection (numeric) |
 | v | `;so` | `'<lt>,'>Sort<CR>` | Sort selection |
 | v | `;su` | `'<lt>,'>Sort u<CR>` | Sort selection (unique) |
+| v | `;wi` | `<Lua callback>` | Selection character/line count |
 | v | `;t` | `<Lua callback>` | Terminal toggle (main) |
 | v | `;y` | `"+y` | Copy selection (+) |
 | v | `<C-A>` | `<Lua callback>` | Select all |
